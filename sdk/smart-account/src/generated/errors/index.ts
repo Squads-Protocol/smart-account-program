@@ -3370,6 +3370,161 @@ createErrorFromNameLookup.set(
 )
 
 /**
+ * MigrationGovernanceMismatch: 'The successor smart account does not have the governance of the source multisig'
+ *
+ * @category Errors
+ * @category generated
+ */
+export class MigrationGovernanceMismatchError extends Error {
+  readonly code: number = 0x17ef
+  readonly name: string = 'MigrationGovernanceMismatch'
+  constructor() {
+    super(
+      'The successor smart account does not have the governance of the source multisig'
+    )
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, MigrationGovernanceMismatchError)
+    }
+  }
+}
+
+createErrorFromCodeLookup.set(
+  0x17ef,
+  () => new MigrationGovernanceMismatchError()
+)
+createErrorFromNameLookup.set(
+  'MigrationGovernanceMismatch',
+  () => new MigrationGovernanceMismatchError()
+)
+
+/**
+ * MigrationInvalidVaultHint: 'The vault index hint does not name a vault of the v4 multisig'
+ *
+ * @category Errors
+ * @category generated
+ */
+export class MigrationInvalidVaultHintError extends Error {
+  readonly code: number = 0x17f0
+  readonly name: string = 'MigrationInvalidVaultHint'
+  constructor() {
+    super('The vault index hint does not name a vault of the v4 multisig')
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, MigrationInvalidVaultHintError)
+    }
+  }
+}
+
+createErrorFromCodeLookup.set(
+  0x17f0,
+  () => new MigrationInvalidVaultHintError()
+)
+createErrorFromNameLookup.set(
+  'MigrationInvalidVaultHint',
+  () => new MigrationInvalidVaultHintError()
+)
+
+/**
+ * MigrationInvalidAssetAccounts: 'The asset accounts do not match the migration assets'
+ *
+ * @category Errors
+ * @category generated
+ */
+export class MigrationInvalidAssetAccountsError extends Error {
+  readonly code: number = 0x17f1
+  readonly name: string = 'MigrationInvalidAssetAccounts'
+  constructor() {
+    super('The asset accounts do not match the migration assets')
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, MigrationInvalidAssetAccountsError)
+    }
+  }
+}
+
+createErrorFromCodeLookup.set(
+  0x17f1,
+  () => new MigrationInvalidAssetAccountsError()
+)
+createErrorFromNameLookup.set(
+  'MigrationInvalidAssetAccounts',
+  () => new MigrationInvalidAssetAccountsError()
+)
+
+/**
+ * MigrationInvalidAmount: 'The SOL to keep in the source vault is less than the rent minimum'
+ *
+ * @category Errors
+ * @category generated
+ */
+export class MigrationInvalidAmountError extends Error {
+  readonly code: number = 0x17f2
+  readonly name: string = 'MigrationInvalidAmount'
+  constructor() {
+    super('The SOL to keep in the source vault is less than the rent minimum')
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, MigrationInvalidAmountError)
+    }
+  }
+}
+
+createErrorFromCodeLookup.set(0x17f2, () => new MigrationInvalidAmountError())
+createErrorFromNameLookup.set(
+  'MigrationInvalidAmount',
+  () => new MigrationInvalidAmountError()
+)
+
+/**
+ * MigrationCreationFeeTooHigh: 'The smart account creation fee is larger than max_creation_fee'
+ *
+ * @category Errors
+ * @category generated
+ */
+export class MigrationCreationFeeTooHighError extends Error {
+  readonly code: number = 0x17f3
+  readonly name: string = 'MigrationCreationFeeTooHigh'
+  constructor() {
+    super('The smart account creation fee is larger than max_creation_fee')
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, MigrationCreationFeeTooHighError)
+    }
+  }
+}
+
+createErrorFromCodeLookup.set(
+  0x17f3,
+  () => new MigrationCreationFeeTooHighError()
+)
+createErrorFromNameLookup.set(
+  'MigrationCreationFeeTooHigh',
+  () => new MigrationCreationFeeTooHighError()
+)
+
+/**
+ * MigrationInvalidAuthorityIndex: 'The v3 authority index is not between 1 and 256'
+ *
+ * @category Errors
+ * @category generated
+ */
+export class MigrationInvalidAuthorityIndexError extends Error {
+  readonly code: number = 0x17f4
+  readonly name: string = 'MigrationInvalidAuthorityIndex'
+  constructor() {
+    super('The v3 authority index is not between 1 and 256')
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, MigrationInvalidAuthorityIndexError)
+    }
+  }
+}
+
+createErrorFromCodeLookup.set(
+  0x17f4,
+  () => new MigrationInvalidAuthorityIndexError()
+)
+createErrorFromNameLookup.set(
+  'MigrationInvalidAuthorityIndex',
+  () => new MigrationInvalidAuthorityIndexError()
+)
+
+/**
  * Attempts to resolve a custom program error from the provided error code.
  * @category Errors
  * @category generated

@@ -22,6 +22,8 @@ pub enum SmartAccountEvent {
     SynchronousTransactionEventV2(SynchronousTransactionEventV2),
     SettingsChangePolicyEvent(SettingsChangePolicyEvent),
     PolicyEvent(PolicyEvent),
+    CreateSmartAccountFromEvent(CreateSmartAccountFromEvent),
+    MigrationEvent(MigrationEvent),
 }
 pub struct LogAuthorityInfo<'info> {
     pub authority: AccountInfo<'info>,

@@ -31,6 +31,8 @@ const ignoredTypes = new Set([
   "SynchronousTransactionEventV2",
   "AuthoritySettingsEvent",
   "AuthorityChangeEvent",
+  "CreateSmartAccountFromEvent",
+  "MigrationEvent",
   "TransactionContent"
 ]);
 

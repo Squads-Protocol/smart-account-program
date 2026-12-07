@@ -286,4 +286,20 @@ pub enum SmartAccountError {
     PolicyExpirationViolationHashExpired,
     #[msg("Policy expiration violation: timestamp has expired")]
     PolicyExpirationViolationTimestampExpired,
+
+    // ===============================================
+    // Migration Errors (v3 and v4 multisigs)
+    // ===============================================
+    #[msg("The successor smart account does not have the governance of the source multisig")]
+    MigrationGovernanceMismatch,
+    #[msg("The vault index hint does not name a vault of the v4 multisig")]
+    MigrationInvalidVaultHint,
+    #[msg("The asset accounts do not match the migration assets")]
+    MigrationInvalidAssetAccounts,
+    #[msg("The SOL to keep in the source vault is less than the rent minimum")]
+    MigrationInvalidAmount,
+    #[msg("The smart account creation fee is larger than max_creation_fee")]
+    MigrationCreationFeeTooHigh,
+    #[msg("The v3 authority index is not between 1 and 256")]
+    MigrationInvalidAuthorityIndex,
 }
