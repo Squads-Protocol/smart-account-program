@@ -1,5 +1,5 @@
 use crate::{
-    consensus_trait::ConsensusAccountType, state::SettingsAction, LimitedSettingsAction, Policy,
+    consensus_trait::ConsensusAccountType, migration::token::TokenAuthorityKind, state::SettingsAction, LimitedSettingsAction, Policy,
     PolicyPayload, Proposal, Settings, SettingsTransaction, SmartAccountCompiledInstruction,
     SpendingLimit, Transaction,
 };
@@ -164,4 +164,97 @@ pub struct SettingsChangePolicyEvent {
     pub settings_pubkey: Pubkey,
     pub settings: Settings,
     pub changes: Vec<LimitedSettingsAction>,
+}
+
+/// A successor smart account was created from a v4 or v3 multisig. Emitted after the
+/// `CreateSmartAccountEvent` of the same smart account.
+#[derive(BorshSerialize, BorshDeserialize, Clone, Debug, PartialEq, Eq)]
+pub struct CreateSmartAccountFromEvent {
+    pub settings_pubkey: Pubkey,
+    pub source_multisig: Pubkey,
+    pub source: MigrationSourceVault,
+    pub source_vault: Pubkey,
+    pub creation_fee: u64,
+    pub memo: Option<String>,
+}
+
+/// The lineage of a migration and the index of the source vault that signed.
+#[derive(BorshSerialize, BorshDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MigrationSourceVault {
+    /// A v4 vault; the successor smart account has the same index.
+    V4 { vault_index: u8 },
+    /// A v3 authority; the successor smart account index is `authority_index - 1`.
+    V3 { authority_index: u32 },
+}
+
+#[derive(BorshSerialize, BorshDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MigrationAssetKind {
+    Sol,
+    Token,
+    TokenAuthority(TokenAuthorityKind),
+    StakeStaker,
+    StakeWithdrawer,
+    StakeCustodian,
+    VoteWithdrawer,
+    UpgradeAuthority,
+}
+
+/// The `migrate_*` instruction class that emitted a `MigrationEvent`.
+#[derive(BorshSerialize, BorshDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MigrationScope {
+    Sol,
+    Tokens,
+    TokenAuthorities,
+    Stakes,
+    VoteAccounts,
+    Programs,
+}
+
+/// Why a `migrate_*` instruction moved nothing for an asset. A skip is not an error.
+#[derive(BorshSerialize, BorshDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MigrationSkipReason {
+    /// Zero balance (or zero after `keep`).
+    Empty,
+    /// The account does not exist, or has another owner program or layout.
+    Missing,
+    /// The source vault does not hold the authority (for example, it moved already).
+    NotAuthority,
+    /// The source or destination token account is frozen.
+    Frozen,
+    /// A stake lockup is in force, so the withdrawer cannot change.
+    Locked,
+    /// The asset cannot move through a CPI (transfer hook, non-transferable or paused mint).
+    Unsupported,
+}
+
+#[derive(BorshSerialize, BorshDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MigrationResult {
+    /// `amount` is 0 for authorities. `closed`: the source token account was closed.
+    Moved { amount: u64, closed: bool },
+    Skipped(MigrationSkipReason),
+}
+
+#[derive(BorshSerialize, BorshDeserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MigrationOutcome {
+    pub kind: MigrationAssetKind,
+    /// The source token account, mint, stake, vote or program data account; the source vault
+    /// for SOL.
+    pub account: Pubkey,
+    pub result: MigrationResult,
+}
+
+/// One `migrate_*` call from `source_vault` (a v4 vault or a v3 authority) to the successor
+/// `smart_account`: one outcome per asset (three per stake account).
+#[derive(BorshSerialize, BorshDeserialize, Clone, Debug, PartialEq, Eq)]
+pub struct MigrationEvent {
+    pub scope: MigrationScope,
+    pub settings_pubkey: Pubkey,
+    pub source_multisig: Pubkey,
+    pub source: MigrationSourceVault,
+    /// The index of the successor `smart_account`.
+    pub account_index: u8,
+    pub source_vault: Pubkey,
+    pub smart_account: Pubkey,
+    pub outcomes: Vec<MigrationOutcome>,
+    pub memo: Option<String>,
 }

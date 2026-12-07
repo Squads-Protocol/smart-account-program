@@ -1858,6 +1858,948 @@
           }
         }
       ]
+    },
+    {
+      "name": "createSmartAccountFromV4",
+      "docs": [
+        "Create the successor smart account of a v4 multisig, signed by a v4 vault."
+      ],
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Global program config account."
+          ]
+        },
+        {
+          "name": "treasury",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The treasury where the creation fee is transferred to."
+          ]
+        },
+        {
+          "name": "sourceMultisig",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "The v4 multisig. Its governance is copied to the successor."
+          ]
+        },
+        {
+          "name": "sourceVault",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "A vault of the v4 multisig. Only v4 signs for it, in a vault transaction that the v4",
+            "members approved. It pays the rent and the creation fee."
+          ]
+        },
+        {
+          "name": "settings",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The successor settings. Its seed is a hash of the v4 program and `source_multisig`."
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "program",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "CreateSmartAccountFromV4Args"
+          }
+        }
+      ]
+    },
+    {
+      "name": "createSmartAccountFromV3",
+      "docs": [
+        "Create the successor smart account of a v3 multisig, signed by a v3 authority."
+      ],
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Global program config account."
+          ]
+        },
+        {
+          "name": "treasury",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The treasury where the creation fee is transferred to."
+          ]
+        },
+        {
+          "name": "sourceMultisig",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "The v3 multisig. Its governance is copied to the successor."
+          ]
+        },
+        {
+          "name": "sourceVault",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "An authority of the v3 multisig. Only v3 signs for it, in a v3 transaction that the v3",
+            "members approved. It pays the rent and the creation fee."
+          ]
+        },
+        {
+          "name": "settings",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The successor settings. Its seed is a hash of the v3 program and `source_multisig`."
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "program",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "CreateSmartAccountFromV3Args"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV4Sol",
+      "docs": [
+        "Move the SOL of a v4 vault to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v4 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v4 vault. Only v4 signs for it, in a vault transaction that the v4 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account with the same index: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV4SolArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV4Tokens",
+      "docs": [
+        "Move the tokens of a v4 vault to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v4 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v4 vault. Only v4 signs for it, in a vault transaction that the v4 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account with the same index: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token or Token-2022: one token program for each call."
+          ]
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV4TokensArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV4TokenAuthorities",
+      "docs": [
+        "Move the token authorities of a v4 vault to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v4 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v4 vault. Only v4 signs for it, in a vault transaction that the v4 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account with the same index: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token or Token-2022: one token program for each call."
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV4TokenAuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV4Stakes",
+      "docs": [
+        "Move the stake roles of a v4 vault to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v4 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v4 vault. Only v4 signs for it, in a vault transaction that the v4 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account with the same index: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakeProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV4AuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV4VoteAccounts",
+      "docs": [
+        "Move the vote account withdrawers of a v4 vault to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v4 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v4 vault. Only v4 signs for it, in a vault transaction that the v4 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account with the same index: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "voteProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV4AuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV4Programs",
+      "docs": [
+        "Move the upgrade authorities of a v4 vault to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v4 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v4 vault. Only v4 signs for it, in a vault transaction that the v4 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account with the same index: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "bpfLoaderUpgradeable",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV4AuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV3Sol",
+      "docs": [
+        "Move the SOL of a v3 authority to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v3 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v3 authority. Only v3 signs for it, in a v3 transaction that the v3 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account `authority_index - 1`: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV3SolArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV3Tokens",
+      "docs": [
+        "Move the tokens of a v3 authority to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v3 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v3 authority. Only v3 signs for it, in a v3 transaction that the v3 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account `authority_index - 1`: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token or Token-2022: one token program for each call."
+          ]
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV3TokensArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV3TokenAuthorities",
+      "docs": [
+        "Move the token authorities of a v3 authority to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v3 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v3 authority. Only v3 signs for it, in a v3 transaction that the v3 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account `authority_index - 1`: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token or Token-2022: one token program for each call."
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV3TokenAuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV3Stakes",
+      "docs": [
+        "Move the stake roles of a v3 authority to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v3 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v3 authority. Only v3 signs for it, in a v3 transaction that the v3 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account `authority_index - 1`: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakeProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV3AuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV3VoteAccounts",
+      "docs": [
+        "Move the vote account withdrawers of a v3 authority to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v3 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v3 authority. Only v3 signs for it, in a v3 transaction that the v3 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account `authority_index - 1`: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "voteProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV3AuthoritiesArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "migrateV3Programs",
+      "docs": [
+        "Move the upgrade authorities of a v3 authority to its successor smart account."
+      ],
+      "accounts": [
+        {
+          "name": "migration",
+          "accounts": [
+            {
+              "name": "sourceMultisig",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The v3 multisig."
+              ]
+            },
+            {
+              "name": "sourceVault",
+              "isMut": true,
+              "isSigner": true,
+              "docs": [
+                "The v3 authority. Only v3 signs for it, in a v3 transaction that the v3 members approved."
+              ]
+            },
+            {
+              "name": "settings",
+              "isMut": false,
+              "isSigner": false,
+              "docs": [
+                "The successor of `source_multisig`."
+              ]
+            },
+            {
+              "name": "smartAccount",
+              "isMut": true,
+              "isSigner": false,
+              "docs": [
+                "The successor smart account `authority_index - 1`: the destination of every asset."
+              ]
+            },
+            {
+              "name": "program",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "bpfLoaderUpgradeable",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "MigrateV3AuthoritiesArgs"
+          }
+        }
+      ]
     }
   ],
   "accounts": [
@@ -3014,6 +3956,364 @@
       }
     },
     {
+      "name": "MigrateV4AuthoritiesArgs",
+      "docs": [
+        "Arguments of the v4 stake, vote account and program migrations. The items are the remaining",
+        "accounts, one account each."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vaultIndex",
+            "docs": [
+              "The v4 vault index. Every v4 migrate instruction starts its arguments with this field."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configAuthorityVaultIndex",
+            "docs": [
+              "Set if the v4 `config_authority` is the v4 vault with this index."
+            ],
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV3AuthoritiesArgs",
+      "docs": [
+        "Arguments of the v3 stake, vote account and program migrations. The items are the remaining",
+        "accounts, one account each."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authorityIndex",
+            "docs": [
+              "The v3 authority index (1 to 256). Every v3 migrate instruction starts with this field."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateSmartAccountFromV4Args",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vaultIndex",
+            "docs": [
+              "The index of the v4 vault that signs. Any vault of the v4 multisig proves its consensus."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configAuthorityVaultIndex",
+            "docs": [
+              "Set if the v4 `config_authority` is the v4 vault with this index: the successor then gets",
+              "its own smart account with the same index as its settings authority."
+            ],
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "maxCreationFee",
+            "docs": [
+              "The largest creation fee that the v4 members approve. The fee is read at execution."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateSmartAccountFromV3Args",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authorityIndex",
+            "docs": [
+              "The index (1 to 256) of the v3 authority that signs. Any authority proves v3 consensus."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "maxCreationFee",
+            "docs": [
+              "The largest creation fee that the v3 members approve. The fee is read at execution."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV4SolArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vaultIndex",
+            "docs": [
+              "The v4 vault index. Every v4 migrate instruction starts its arguments with this field."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configAuthorityVaultIndex",
+            "docs": [
+              "Set if the v4 `config_authority` is the v4 vault with this index."
+            ],
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "keep",
+            "docs": [
+              "Lamports to leave in the v4 vault: 0, or at least the rent-exempt minimum."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV4TokenAuthoritiesArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vaultIndex",
+            "docs": [
+              "The v4 vault index. Every v4 migrate instruction starts its arguments with this field."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configAuthorityVaultIndex",
+            "docs": [
+              "Set if the v4 `config_authority` is the v4 vault with this index."
+            ],
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "items",
+            "docs": [
+              "One authority for each remaining account (the token account or the mint), in order."
+            ],
+            "type": {
+              "vec": {
+                "defined": "TokenAuthorityKind"
+              }
+            }
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV4TokensArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vaultIndex",
+            "docs": [
+              "The v4 vault index. Every v4 migrate instruction starts its arguments with this field."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configAuthorityVaultIndex",
+            "docs": [
+              "Set if the v4 `config_authority` is the v4 vault with this index."
+            ],
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "closeSource",
+            "docs": [
+              "Close each source token account after the transfer. Its rent goes to the successor."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV3SolArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authorityIndex",
+            "docs": [
+              "The v3 authority index (1 to 256). Every v3 migrate instruction starts with this field."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "keep",
+            "docs": [
+              "Lamports to leave in the v3 authority: 0, or at least the rent-exempt minimum."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV3TokensArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authorityIndex",
+            "docs": [
+              "The v3 authority index (1 to 256). Every v3 migrate instruction starts with this field."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "closeSource",
+            "docs": [
+              "Close each source token account after the transfer. Its rent goes to the successor."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrateV3TokenAuthoritiesArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authorityIndex",
+            "docs": [
+              "The v3 authority index (1 to 256). Every v3 migrate instruction starts with this field."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "items",
+            "docs": [
+              "One authority for each remaining account (the token account or the mint), in order."
+            ],
+            "type": {
+              "vec": {
+                "defined": "TokenAuthorityKind"
+              }
+            }
+          },
+          {
+            "name": "memo",
+            "docs": [
+              "Memo is used for indexing only."
+            ],
+            "type": {
+              "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "ProgramConfigSetAuthorityArgs",
       "type": {
         "kind": "struct",
@@ -3393,6 +4693,60 @@
             ],
             "type": {
               "option": "string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "V4Multisig",
+      "docs": [
+        "The v4 `Multisig` account. v4 keeps `members` sorted by key, with the same permission mask as",
+        "smart account signers (Initiate, Vote, Execute)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "createKey",
+            "type": "publicKey"
+          },
+          {
+            "name": "configAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "threshold",
+            "type": "u16"
+          },
+          {
+            "name": "timeLock",
+            "type": "u32"
+          },
+          {
+            "name": "transactionIndex",
+            "type": "u64"
+          },
+          {
+            "name": "staleTransactionIndex",
+            "type": "u64"
+          },
+          {
+            "name": "rentCollector",
+            "type": {
+              "option": "publicKey"
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "members",
+            "type": {
+              "vec": {
+                "defined": "SmartAccountSigner"
+              }
             }
           }
         ]
@@ -4452,6 +5806,159 @@
       }
     },
     {
+      "name": "MigrationSourceVault",
+      "docs": [
+        "The lineage of a migration and the index of the source vault that signed."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "V4",
+            "fields": [
+              {
+                "name": "vaultIndex",
+                "type": "u8"
+              }
+            ]
+          },
+          {
+            "name": "V3",
+            "fields": [
+              {
+                "name": "authorityIndex",
+                "type": "u32"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrationAssetKind",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Sol"
+          },
+          {
+            "name": "Token"
+          },
+          {
+            "name": "TokenAuthority",
+            "fields": [
+              {
+                "defined": "TokenAuthorityKind"
+              }
+            ]
+          },
+          {
+            "name": "StakeStaker"
+          },
+          {
+            "name": "StakeWithdrawer"
+          },
+          {
+            "name": "StakeCustodian"
+          },
+          {
+            "name": "VoteWithdrawer"
+          },
+          {
+            "name": "UpgradeAuthority"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrationScope",
+      "docs": [
+        "The `migrate_*` instruction class that emitted a `MigrationEvent`."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Sol"
+          },
+          {
+            "name": "Tokens"
+          },
+          {
+            "name": "TokenAuthorities"
+          },
+          {
+            "name": "Stakes"
+          },
+          {
+            "name": "VoteAccounts"
+          },
+          {
+            "name": "Programs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrationSkipReason",
+      "docs": [
+        "Why a `migrate_*` instruction moved nothing for an asset. A skip is not an error."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Empty"
+          },
+          {
+            "name": "Missing"
+          },
+          {
+            "name": "NotAuthority"
+          },
+          {
+            "name": "Frozen"
+          },
+          {
+            "name": "Locked"
+          },
+          {
+            "name": "Unsupported"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MigrationResult",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Moved",
+            "fields": [
+              {
+                "name": "amount",
+                "type": "u64"
+              },
+              {
+                "name": "closed",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "name": "Skipped",
+            "fields": [
+              {
+                "defined": "MigrationSkipReason"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "Vote",
       "type": {
         "kind": "enum",
@@ -4530,6 +6037,75 @@
           },
           {
             "name": "Policy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokenAuthorityKind",
+      "docs": [
+        "An authority that a source vault can hold over a token account or a mint. The first 18 values",
+        "are the Token-2022 `AuthorityType` values, in the same order; Token supports the first four."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "MintTokens"
+          },
+          {
+            "name": "FreezeAccount"
+          },
+          {
+            "name": "AccountOwner"
+          },
+          {
+            "name": "CloseAccount"
+          },
+          {
+            "name": "TransferFeeConfig"
+          },
+          {
+            "name": "WithheldWithdraw"
+          },
+          {
+            "name": "CloseMint"
+          },
+          {
+            "name": "InterestRate"
+          },
+          {
+            "name": "PermanentDelegate"
+          },
+          {
+            "name": "ConfidentialTransferMint"
+          },
+          {
+            "name": "TransferHookProgramId"
+          },
+          {
+            "name": "ConfidentialTransferFeeConfig"
+          },
+          {
+            "name": "MetadataPointer"
+          },
+          {
+            "name": "GroupPointer"
+          },
+          {
+            "name": "GroupMemberPointer"
+          },
+          {
+            "name": "ScaledUiAmount"
+          },
+          {
+            "name": "Pause"
+          },
+          {
+            "name": "PermissionedBurn"
+          },
+          {
+            "name": "MetadataUpdate"
           }
         ]
       }
@@ -6009,6 +7585,36 @@
       "code": 6126,
       "name": "PolicyExpirationViolationTimestampExpired",
       "msg": "Policy expiration violation: timestamp has expired"
+    },
+    {
+      "code": 6127,
+      "name": "MigrationGovernanceMismatch",
+      "msg": "The successor smart account does not have the governance of the source multisig"
+    },
+    {
+      "code": 6128,
+      "name": "MigrationInvalidVaultHint",
+      "msg": "The vault index hint does not name a vault of the v4 multisig"
+    },
+    {
+      "code": 6129,
+      "name": "MigrationInvalidAssetAccounts",
+      "msg": "The asset accounts do not match the migration assets"
+    },
+    {
+      "code": 6130,
+      "name": "MigrationInvalidAmount",
+      "msg": "The SOL to keep in the source vault is less than the rent minimum"
+    },
+    {
+      "code": 6131,
+      "name": "MigrationCreationFeeTooHigh",
+      "msg": "The smart account creation fee is larger than max_creation_fee"
+    },
+    {
+      "code": 6132,
+      "name": "MigrationInvalidAuthorityIndex",
+      "msg": "The v3 authority index is not between 1 and 256"
     }
   ],
   "metadata": {

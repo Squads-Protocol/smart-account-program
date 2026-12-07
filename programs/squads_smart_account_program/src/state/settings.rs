@@ -725,7 +725,7 @@ impl Settings {
     }
 }
 
-#[derive(AnchorDeserialize, AnchorSerialize, InitSpace, Eq, PartialEq, Clone)]
+#[derive(AnchorDeserialize, AnchorSerialize, InitSpace, Eq, PartialEq, Clone, Debug)]
 pub struct SmartAccountSigner {
     pub key: Pubkey,
     pub permissions: Permissions,

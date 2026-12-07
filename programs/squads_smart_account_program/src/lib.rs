@@ -22,6 +22,7 @@ pub mod errors;
 pub mod events;
 pub mod instructions;
 pub mod interface;
+pub mod migration;
 pub mod state;
 mod utils;
 
@@ -339,5 +340,117 @@ pub mod squads_smart_account_program {
         args: LogEventArgsV2,
     ) -> Result<()> {
         LogEvent::log_event(ctx, args)
+    }
+
+    /// Create the successor smart account of a v4 multisig, signed by a v4 vault.
+    pub fn create_smart_account_from_v4<'info>(
+        ctx: Context<'_, '_, 'info, 'info, CreateSmartAccountFromV4<'info>>,
+        args: CreateSmartAccountFromV4Args,
+    ) -> Result<()> {
+        CreateSmartAccountFromV4::create_smart_account_from_v4(ctx, args)
+    }
+
+    /// Create the successor smart account of a v3 multisig, signed by a v3 authority.
+    pub fn create_smart_account_from_v3<'info>(
+        ctx: Context<'_, '_, 'info, 'info, CreateSmartAccountFromV3<'info>>,
+        args: CreateSmartAccountFromV3Args,
+    ) -> Result<()> {
+        CreateSmartAccountFromV3::create_smart_account_from_v3(ctx, args)
+    }
+
+    /// Move the SOL of a v4 vault to its successor smart account.
+    pub fn migrate_v4_sol<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV4Sol<'info>>,
+        args: MigrateV4SolArgs,
+    ) -> Result<()> {
+        MigrateV4Sol::migrate_v4_sol(ctx, args)
+    }
+
+    /// Move the tokens of a v4 vault to its successor smart account.
+    pub fn migrate_v4_tokens<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV4Tokens<'info>>,
+        args: MigrateV4TokensArgs,
+    ) -> Result<()> {
+        MigrateV4Tokens::migrate_v4_tokens(ctx, args)
+    }
+
+    /// Move the token authorities of a v4 vault to its successor smart account.
+    pub fn migrate_v4_token_authorities<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV4TokenAuthorities<'info>>,
+        args: MigrateV4TokenAuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV4TokenAuthorities::migrate_v4_token_authorities(ctx, args)
+    }
+
+    /// Move the stake roles of a v4 vault to its successor smart account.
+    pub fn migrate_v4_stakes<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV4Stakes<'info>>,
+        args: MigrateV4AuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV4Stakes::migrate_v4_stakes(ctx, args)
+    }
+
+    /// Move the vote account withdrawers of a v4 vault to its successor smart account.
+    pub fn migrate_v4_vote_accounts<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV4VoteAccounts<'info>>,
+        args: MigrateV4AuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV4VoteAccounts::migrate_v4_vote_accounts(ctx, args)
+    }
+
+    /// Move the upgrade authorities of a v4 vault to its successor smart account.
+    pub fn migrate_v4_programs<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV4Programs<'info>>,
+        args: MigrateV4AuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV4Programs::migrate_v4_programs(ctx, args)
+    }
+
+    /// Move the SOL of a v3 authority to its successor smart account.
+    pub fn migrate_v3_sol<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV3Sol<'info>>,
+        args: MigrateV3SolArgs,
+    ) -> Result<()> {
+        MigrateV3Sol::migrate_v3_sol(ctx, args)
+    }
+
+    /// Move the tokens of a v3 authority to its successor smart account.
+    pub fn migrate_v3_tokens<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV3Tokens<'info>>,
+        args: MigrateV3TokensArgs,
+    ) -> Result<()> {
+        MigrateV3Tokens::migrate_v3_tokens(ctx, args)
+    }
+
+    /// Move the token authorities of a v3 authority to its successor smart account.
+    pub fn migrate_v3_token_authorities<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV3TokenAuthorities<'info>>,
+        args: MigrateV3TokenAuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV3TokenAuthorities::migrate_v3_token_authorities(ctx, args)
+    }
+
+    /// Move the stake roles of a v3 authority to its successor smart account.
+    pub fn migrate_v3_stakes<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV3Stakes<'info>>,
+        args: MigrateV3AuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV3Stakes::migrate_v3_stakes(ctx, args)
+    }
+
+    /// Move the vote account withdrawers of a v3 authority to its successor smart account.
+    pub fn migrate_v3_vote_accounts<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV3VoteAccounts<'info>>,
+        args: MigrateV3AuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV3VoteAccounts::migrate_v3_vote_accounts(ctx, args)
+    }
+
+    /// Move the upgrade authorities of a v3 authority to its successor smart account.
+    pub fn migrate_v3_programs<'info>(
+        ctx: Context<'_, '_, 'info, 'info, MigrateV3Programs<'info>>,
+        args: MigrateV3AuthoritiesArgs,
+    ) -> Result<()> {
+        MigrateV3Programs::migrate_v3_programs(ctx, args)
     }
 }
