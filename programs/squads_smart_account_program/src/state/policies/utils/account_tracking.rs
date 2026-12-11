@@ -201,7 +201,9 @@ impl<'info> Balances<'info> {
             }
 
             // Ensure the delegate and authority have not changed. Delegated
-            // amount must not decrease (to prevent unauthorized spending via delegate)
+            // amount must not increase, so a policy transaction cannot raise an
+            // existing delegate's allowance and spend outside the spending limit.
+            // It may decrease, e.g. when the delegate spends within the transaction.
             let post_delegate: Option<(Pubkey, u64)> =
                 if let Some(delegate_key) = Option::from(post_token_account.delegate) {
                     Some((delegate_key, post_token_account.delegated_amount))
@@ -211,7 +213,7 @@ impl<'info> Balances<'info> {
             match (post_delegate, tracked_token_account.delegate) {
                 (Some(post_delegate), Some(tracked_delegate)) => {
                     require_eq!(post_delegate.0, tracked_delegate.0);
-                    require_gte!(post_delegate.1, tracked_delegate.1);
+                    require_gte!(tracked_delegate.1, post_delegate.1);
                 }
                 (None, None) => {}
                 _ => {
