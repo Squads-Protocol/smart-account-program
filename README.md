@@ -530,7 +530,7 @@ Policies:
 
 - OtterSec Audit, follow-ups through December 2025: [View Full Report](./audits/ottersec_smart_account_policies_audit_2025-12.pdf)
 - Offside Labs Audit, February 2026: [View Full Report](./audits/offside_smart_account_policies_audit_2026-02.pdf)
-- Certora FV & Audit, June 2026 (draft): [View Full Report](./audits/certora_smart_account_policies_audit+FV_2026-06_draft.pdf)
+- Certora FV & Audit, June 2026: (coming soon)
 
 ## License
 
