@@ -153,7 +153,6 @@ describe("Instructions / transaction_buffer_extend", () => {
     const closeIx =
       smartAccount.generated.createCloseTransactionBufferInstruction(
         {
-          consensusAccount: settingsPda,
           transactionBuffer,
           creator: creator.publicKey,
         },
