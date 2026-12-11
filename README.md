@@ -45,7 +45,7 @@ Smart contract wallets have traditionally forced developers to choose between pr
 
 - **Programmability**: Multi-signature governance, granular permissions, and flexible policies (spending limits, time locks, program interaction rules)
 - **Cost**: Atomic policy enforcement and transaction execution in a single operation. Rent-free account creation allows deploying wallets for as little as 0.0000025 SOL, with rent deferred until the account executes transactions
-- **Security**: Audited by OtterSec and formally verified by Certora. Supports native keypairs, MPC/TEE signing, with passkeys and alternative signature schemes coming soon
+- **Security**: Audited by OtterSec, Offside Labs and Certora, and formally verified by Certora. Supports native keypairs, MPC/TEE signing, with passkeys and alternative signature schemes coming soon
 
 For the full announcement, see [Smart Account Program: Live on Mainnet](https://squads.xyz/blog/squads-smart-account-program-live-on-mainnet).
 
@@ -519,10 +519,18 @@ By using a smart account, it is important to acknowledge certain concepts. Here 
 
 ## Security
 
-The Squads Smart Account Program has been audited by Ottersec and Certora and additionally formally verified by Certora.
+The Squads Smart Account Program has been audited by OtterSec, Offside Labs and Certora, and additionally formally verified by Certora.
 
-- Certora FV & Audit: [View Full Report](./audits/certora_smart_account_audit+FV.pdf)
-- Ottersec Audit: (coming soon)
+Core smart account (v0.1):
+
+- Certora FV & Audit, January 2025: [View Full Report](./audits/certora_smart_account_audit+FV.pdf)
+- OtterSec Audit, January 2025: [View Full Report](./audits/ottersec_smart_account_audit.pdf)
+
+Policies:
+
+- OtterSec Audit, follow-ups through December 2025: [View Full Report](./audits/ottersec_smart_account_policies_audit_2025-12.pdf)
+- Offside Labs Audit, February 2026: [View Full Report](./audits/offside_smart_account_policies_audit_2026-02.pdf)
+- Certora FV & Audit, June 2026 (draft): [View Full Report](./audits/certora_smart_account_policies_audit+FV_2026-06_draft.pdf)
 
 ## License
 
