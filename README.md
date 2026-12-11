@@ -76,6 +76,10 @@ For the full vision, see [Grid: A Stablecoin API for Accounts, Payments, Cards a
 | Mainnet | `SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG` |
 | Devnet | `SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG` |
 
+> **Upcoming mainnet upgrade.** Mainnet currently runs commit [`0e51082`](https://github.com/Squads-Protocol/smart-account-program/commit/0e510821e00bf2a02716e3933b8659fa36ab2bee), deployed at slot `443245754` (August 31, 2026). An upgrade to commit [`4bc535c`](https://github.com/Squads-Protocol/smart-account-program/commit/4bc535c8c03f5ef2608773250655280122630172) is pending: it adds the audited policy remediations and the compact program interaction policy format, and is built as SBPFv3, as [SIMD-0500](https://solana.com/upgrades/sbpfv3-programs) requires. See [Verifying the Program](#verifying-the-program) for both builds.
+
+Devnet runs a different executable and is not covered by the mainnet verification below.
+
 ## Core Concepts
 
 ### Settings Account
@@ -472,20 +476,100 @@ Start the validator with the fixtures from `Anchor.toml` (`--account 8UuqDAqe9UQ
 
 ## Verifying the Program
 
-Reproducible builds use [`solana-verify`](https://crates.io/crates/solana-verify) 0.6.1 or later with `--arch v3` and the Agave 4.4.2 verifiable-build image, pinned by digest:
+Mainnet builds are reproduced with [`solana-verify`](https://crates.io/crates/solana-verify) in Docker, from a pinned commit and a build image pinned by digest. Two builds are documented: the one mainnet runs today, and the pending SBPFv3 upgrade.
+
+| | Current mainnet | Upcoming upgrade |
+|---|---|---|
+| Commit | [`0e510821e00bf2a02716e3933b8659fa36ab2bee`](https://github.com/Squads-Protocol/smart-account-program/commit/0e510821e00bf2a02716e3933b8659fa36ab2bee) | [`4bc535c8c03f5ef2608773250655280122630172`](https://github.com/Squads-Protocol/smart-account-program/commit/4bc535c8c03f5ef2608773250655280122630172) |
+| Executable hash | `1cacfe2080faabf33a02ea285b6f8c8182358d3c6e40e3e7375ad0d7baa58cd4` | `839446bb627527ec26b93ce162ddb4e98e0e816c02b64a59a79db78ee97ce8b6` |
+| `solana-verify` | [`0.5.2`](https://crates.io/crates/solana-verify/0.5.2) | [`0.6.1`](https://crates.io/crates/solana-verify/0.6.1) |
+| Build image | Solana 1.18.16: `solanafoundation/solana-verifiable-build@sha256:1388b6e423013b0a4a1b67b3481b1c35f5a13034af97d9059439d923c19f1c87` | Agave 4.4.2: `solanafoundation/solana-verifiable-build@sha256:06efdbb110abe38f76b89e0a41ed0605884f854396ae8fafce5ec85cd7603996` |
+| Architecture | SBPFv0 (no `--arch` flag) | SBPFv3 (`--arch v3`) |
+
+Build with the default production features; `--features testing` selects a different program ID. The current build uses the 1.18.16 image even though `Cargo.lock` resolves `solana-program` to 1.18.26, so always pass the image explicitly and keep the committed lockfile. The images are `linux/amd64` only; on Apple silicon Docker runs them under emulation.
+
+### Verify the source against mainnet
+
+Install and start Docker, then install the `solana-verify` version for the build you are checking and set the variables from the table. For the current mainnet build:
 
 ```bash
-cargo install solana-verify --version 0.6.1 --locked
+cargo +stable install solana-verify --version 0.5.2 --locked
 
-BUILD_IMAGE=solanafoundation/solana-verifiable-build@sha256:06efdbb110abe38f76b89e0a41ed0605884f854396ae8fafce5ec85cd7603996
-
-solana-verify build --arch v3 --base-image "$BUILD_IMAGE" \
-  --library-name squads_smart_account_program
-solana-verify get-executable-hash target/deploy/squads_smart_account_program.so
-solana-verify get-program-hash -u <cluster_url> SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG
+REPO_URL=https://github.com/Squads-Protocol/smart-account-program
+PROGRAM_ID=SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG
+RPC_URL=https://api.mainnet-beta.solana.com
+VERIFIED_COMMIT=0e510821e00bf2a02716e3933b8659fa36ab2bee
+BUILD_IMAGE=solanafoundation/solana-verifiable-build@sha256:1388b6e423013b0a4a1b67b3481b1c35f5a13034af97d9059439d923c19f1c87
+ARCH_ARGS=""
 ```
 
-Build with the default production features; `--features testing` selects a different program ID. If the hashes match, the repository code matches the deployed program. The image is `linux/amd64` only, so on Apple silicon Docker runs it under emulation.
+For the upcoming upgrade, use `--version 0.6.1`, the upgrade commit and image from the table, and `ARCH_ARGS="--arch v3"`. Then run:
+
+```bash
+solana-verify verify-from-repo "$REPO_URL" \
+  --commit-hash "$VERIFIED_COMMIT" \
+  --program-id "$PROGRAM_ID" \
+  --library-name squads_smart_account_program \
+  --base-image "$BUILD_IMAGE" \
+  --url "$RPC_URL" \
+  $ARCH_ARGS
+```
+
+This clones the pinned commit, builds it in Docker, and compares its executable hash with mainnet. The upgrade build only matches mainnet once the upgrade has executed. Answer **no** when prompted to upload verification data: the upgrade authority is a Squads vault, so maintainers publish the metadata through Squads as described below. Use a dedicated mainnet RPC endpoint if the public endpoint is rate limited.
+
+The repository root contains the workspace `Cargo.toml` and `Cargo.lock`, so leave `--mount-path` unset. The library name selects the program within that workspace.
+
+### Build a local artifact
+
+From a clean checkout of the same commit, with the variables above set, run from the repository root:
+
+```bash
+solana-verify build \
+  --library-name squads_smart_account_program \
+  --base-image "$BUILD_IMAGE" \
+  $ARCH_ARGS
+solana-verify get-executable-hash target/deploy/squads_smart_account_program.so
+solana-verify get-program-hash --url "$RPC_URL" "$PROGRAM_ID"
+```
+
+The executable hash must match the table. `anchor build` and plain `cargo build-sbf` are for development; use the pinned Docker build for hash comparisons.
+
+### Publish verification metadata through Squads (maintainers)
+
+A matching local build does not by itself register a verified build with explorers. Publish the metadata for whichever build mainnet runs, and repeat this after every program upgrade with the new commit, image and `ARCH_ARGS`. The current upgrade authority is `HT3JknwuufXdtVJggz5Z9JcnYtanPpLzTCqLWsVX1Vu2`. Confirm it before exporting metadata:
+
+```bash
+solana program show --url "$RPC_URL" "$PROGRAM_ID"
+
+solana-verify export-pda-tx "$REPO_URL" \
+  --commit-hash "$VERIFIED_COMMIT" \
+  --program-id "$PROGRAM_ID" \
+  --library-name squads_smart_account_program \
+  --base-image "$BUILD_IMAGE" \
+  --uploader HT3JknwuufXdtVJggz5Z9JcnYtanPpLzTCqLWsVX1Vu2 \
+  --url "$RPC_URL" \
+  --encoding base58 \
+  --compute-unit-price 0 \
+  $ARCH_ARGS
+```
+
+Import the emitted base58 transaction into the controlling Squads multisig. Check that its top-level instructions call only the verification program (`verifycLy8mB96wd9wqq3WDXQwM4oU6r42Th37Db9fC`) and, optionally, the compute-budget program, then simulate, approve, and execute it through the multisig. This registers the build parameters and does not upgrade the Smart Account Program.
+
+After execution, read back the metadata and submit the remote build:
+
+```bash
+solana-verify get-program-pda --url "$RPC_URL" \
+  --program-id "$PROGRAM_ID" \
+  --signer HT3JknwuufXdtVJggz5Z9JcnYtanPpLzTCqLWsVX1Vu2
+
+solana-verify remote submit-job \
+  --program-id "$PROGRAM_ID" \
+  --uploader HT3JknwuufXdtVJggz5Z9JcnYtanPpLzTCqLWsVX1Vu2
+
+solana-verify remote get-job --job-id REPLACE_WITH_RETURNED_JOB_ID
+```
+
+Confirm that the recorded commit, image, library, architecture and deployment slot are correct before submitting the job. Once the remote job succeeds, check [OtterSec verification status](https://verify.osec.io/status/SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG), [Solana Explorer](https://explorer.solana.com/address/SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG/verified-build), and [Solscan](https://solscan.io/account/SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG). See the [Solana verified-builds guide](https://solana.com/docs/programs/verified-builds) for the full workflow.
 
 ## Responsibility
 
