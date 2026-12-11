@@ -167,7 +167,6 @@ describe("Instructions / transaction_buffer_create", () => {
 
     const ix = smartAccount.generated.createCloseTransactionBufferInstruction(
       {
-        consensusAccount: settingsPda,
         transactionBuffer,
         creator: members.proposer.publicKey,
       },
@@ -288,7 +287,6 @@ describe("Instructions / transaction_buffer_create", () => {
 
     const ix2 = smartAccount.generated.createCloseTransactionBufferInstruction(
       {
-        consensusAccount: settingsPda,
         transactionBuffer,
         creator: members.proposer.publicKey,
       },

@@ -108,7 +108,7 @@ describe("Smart Account SDK", () => {
           ],
           programId,
         }),
-        /Transaction signature verification failure/
+        /Transaction signature verification failure|Transaction did not pass signature verification/
       );
     });
 
