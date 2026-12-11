@@ -964,7 +964,7 @@ describe("Flow / ProgramInteractionPolicy", () => {
     });
     const policyCreationPayload: smartAccount.generated.PolicyCreationPayload =
       {
-        __kind: "ProgramInteraction",
+        __kind: "LegacyProgramInteraction",
         fields: [
           {
             accountIndex: 0,
