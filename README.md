@@ -432,26 +432,24 @@ Created via `SettingsAction::AddSpendingLimit`, removed via `SettingsAction::Rem
 
 You can interact with the Squads Smart Account Program via our SDKs.
 
-**SDKs:**
+- [Smart Account Core](sdk/smart-account-core): `@sqds/smart-account-core`, a standalone TypeScript SDK for synchronous execution with Solana v1 transactions.
 - TypeScript: [`@sqds/smart-account`](https://www.npmjs.com/package/@sqds/smart-account)
 
 ## Building
 
-This program requires Solana 1.18.16. Install it via Agave:
+Since [SIMD-0500](https://solana.com/upgrades/sbpfv3-programs), Solana only accepts program deploys and upgrades built as **SBPFv3**. Build with the Agave 4.4 toolchain (`cargo-build-sbf` with platform-tools v1.57) and pass `--arch v3`:
 
 ```bash
-agave-install init 1.18.16
+cargo build-sbf --manifest-path programs/squads_smart_account_program/Cargo.toml --arch v3
 ```
 
-Compile the program with Anchor:
+The program itself still depends on Anchor 0.29 and `solana-program` 1.18, which build correctly for SBPFv3. Check that the output is SBPFv3 before deploying; the ELF header must show `Flags: 0x3`:
 
 ```bash
-anchor build
+~/.cache/solana/v1.57/platform-tools/llvm/bin/llvm-readelf -h target/deploy/squads_smart_account_program.so | grep Flags
 ```
 
-If you don't have Anchor CLI installed, follow [this guide](https://www.anchor-lang.com/docs/installation).
-
-After building the program, rebuild the SDK to generate updated types:
+After changing the program, rebuild the SDK to regenerate the IDL and types:
 
 ```bash
 yarn build
@@ -459,47 +457,35 @@ yarn build
 
 ## Testing
 
-To deploy the program on a local validator for testing:
-
-```bash
-solana-test-validator
-```
-
-Install dependencies and run tests:
+Build the program with the `testing` feature, start an Agave 4.4 `solana-test-validator`, deploy the build with `test-program-keypair.json` as the program ID, and run the suite:
 
 ```bash
 yarn
-yarn test
+cp test-program-keypair.json target/deploy/squads_smart_account_program-keypair.json
+cargo build-sbf --manifest-path programs/squads_smart_account_program/Cargo.toml --arch v3 --features testing
+solana program deploy -ul --program-id test-program-keypair.json target/deploy/squads_smart_account_program.so
+ANCHOR_PROVIDER_URL=http://127.0.0.1:8899 ANCHOR_WALLET=~/.config/solana/id.json \
+  npx mocha --node-option require=ts-node/register --extension ts -t 1000000 tests/index.ts
 ```
+
+Start the validator with the fixtures from `Anchor.toml` (`--account 8UuqDAqe9UQx9e9Sjj4Gs3msrWGfzb4CJHGK3U3tcCEX tests/fixtures/pre-rent-collector/multisig-account.json --bpf-program noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV tests/fixtures/noop.so`). `anchor test` still produces a pre-SBPFv3 build, which an Agave 4.x validator refuses to deploy.
 
 ## Verifying the Program
 
-Clone and build the program:
+Reproducible builds use [`solana-verify`](https://crates.io/crates/solana-verify) 0.6.1 or later with `--arch v3` and the Agave 4.4.2 verifiable-build image, pinned by digest:
 
 ```bash
-git clone https://github.com/Squads-Protocol/smart-account-program.git
-anchor build
-```
+cargo install solana-verify --version 0.6.1 --locked
 
-Install [solana-verify](https://crates.io/crates/solana-verify):
+BUILD_IMAGE=solanafoundation/solana-verifiable-build@sha256:06efdbb110abe38f76b89e0a41ed0605884f854396ae8fafce5ec85cd7603996
 
-```bash
-cargo install solana-verify
-```
-
-Get the hash of your locally compiled program:
-
-```bash
+solana-verify build --arch v3 --base-image "$BUILD_IMAGE" \
+  --library-name squads_smart_account_program
 solana-verify get-executable-hash target/deploy/squads_smart_account_program.so
-```
-
-Compare with the on-chain program:
-
-```bash
 solana-verify get-program-hash -u <cluster_url> SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG
 ```
 
-If the hashes match, the repository code matches the deployed program.
+Build with the default production features; `--features testing` selects a different program ID. If the hashes match, the repository code matches the deployed program. The image is `linux/amd64` only, so on Apple silicon Docker runs it under emulation.
 
 ## Responsibility
 
